@@ -11,6 +11,19 @@ Actions.
 
 The run logs are public and name every repository the app has access to.
 
+## Checksum scripts
+
+Renovate can bump a version but not the checksums that belong to it. A
+repository can run a script from `scripts/` for that as a `postUpgradeTasks`
+command, so the new checksums end up in the same PR. The scripts are mounted
+read-only in the Renovate container as `/renovate-scripts`, and
+`RENOVATE_ALLOWED_COMMANDS` in `.github/workflows/renovate.yml` lists the exact
+commands that may run.
+
+- `arkime-checksums.js` updates `files/arkime.sha256` in
+  [remnux-tools](https://github.com/reuteras/remnux-tools) from the digests
+  GitHub publishes for the Arkime release.
+
 ## Setup
 
 - Variable `RENOVATE_APP_CLIENT_ID`: the client ID of the GitHub App.
