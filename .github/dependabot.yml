@@ -1,0 +1,26 @@
+---
+# 7-day cooldown, one grouped PR per ecosystem. dependabot-automerge.yml
+# matches the ecosystem in the branch names.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 7
+    groups:
+      actions-deps:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 7
+    groups:
+      pre-commit-deps:
+        patterns:
+          - "*"
