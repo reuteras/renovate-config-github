@@ -8,6 +8,9 @@ Guidance for AI coding agents working in this repository.
 - `.github/workflows/renovate.yml` runs Renovate for every repository the
   GitHub App is installed on. It uses the `renovate` environment, which only
   `main` may use, so it can't be tested from a branch.
+- `scripts/` holds the `postUpgradeTasks` scripts (Node standard library only).
+  They run in a container with a token for every repository, so
+  `RENOVATE_ALLOWED_COMMANDS` may only allow exact commands for these scripts.
 - Dependabot updates this repo (`.github/dependabot.yml`), not Renovate.
 
 ## Checks

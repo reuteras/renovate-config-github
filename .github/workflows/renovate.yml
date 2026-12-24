@@ -19,7 +19,15 @@ jobs:
     # RENOVATE_APP_PRIVATE_KEY lives in the `renovate` environment, which only
     # main may use.
     environment: renovate
+    permissions:
+      contents: read # checkout of scripts/
     steps:
+      # For scripts/, which is mounted in the Renovate container below
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       # Short-lived token for all repositories the app is installed on. PRs
       # opened with the built-in GITHUB_TOKEN would not start their tests.
       - name: Create app token
@@ -58,5 +66,12 @@ jobs:
           # onboarding PRs in them
           RENOVATE_ONBOARDING: "false"
           RENOVATE_REQUIRE_CONFIG: required
+          # The only commands repositories may run as postUpgradeTasks. Allow
+          # only scripts from this repo: the container holds a token with write
+          # access to every repository.
+          RENOVATE_ALLOWED_COMMANDS: >-
+            ["^node /renovate-scripts/arkime-checksums[.]js$"]
         with:
+          # /tmp:/tmp is the action's default, which this setting replaces
+          docker-volumes: /tmp:/tmp;${{ github.workspace }}/scripts:/renovate-scripts:ro
           token: ${{ steps.app-token.outputs.token }}
