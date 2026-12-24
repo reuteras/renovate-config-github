@@ -2,7 +2,6 @@
 // After Renovate has bumped ARKIME_VERSION in bin/common.sh, write the SHA-256
 // digests GitHub publishes for that release's .deb packages to
 // files/arkime.sha256. Runs in the repo being updated. Standard library only.
-"use strict";
 
 const fs = require("node:fs");
 
