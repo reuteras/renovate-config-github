@@ -4,8 +4,7 @@ Guidance for AI coding agents working in this repository.
 
 ## Project shape
 
-- Public repo for my Renovate config for GitHub. The Renovate config itself is
-  not here yet, only the base setup.
+- Public repo for the Renovate setup for my GitHub repositories.
 - Dependabot updates this repo (`.github/dependabot.yml`), not Renovate.
 
 ## Checks

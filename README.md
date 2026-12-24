@@ -1,9 +1,6 @@
 # renovate-config-github
 
-My [Renovate](https://docs.renovatebot.com) config for GitHub.
-
-The repo has only its base setup so far; the Renovate config itself is not
-here yet.
+My [Renovate](https://docs.renovatebot.com) setup for my GitHub repositories.
 
 ## Development
 
