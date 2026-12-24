@@ -5,6 +5,9 @@ Guidance for AI coding agents working in this repository.
 ## Project shape
 
 - Public repo for the Renovate setup for my GitHub repositories.
+- `.github/workflows/renovate.yml` runs Renovate for every repository the
+  GitHub App is installed on. It uses the `renovate` environment, which only
+  `main` may use, so it can't be tested from a branch.
 - Dependabot updates this repo (`.github/dependabot.yml`), not Renovate.
 
 ## Checks
