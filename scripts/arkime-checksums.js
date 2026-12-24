@@ -19,8 +19,14 @@ async function main() {
     }
 
     const url = `https://api.github.com/repos/arkime/arkime/releases/tags/v${version}`;
+    const headers = { Accept: "application/vnd.github+json" };
+    // Optional: raises the API rate limit (set in renovate.yml)
+    const token = process.env.SCRIPTS_GITHUB_TOKEN;
+    if (token) {
+        headers.Authorization = `Bearer ${token}`;
+    }
     const res = await fetch(url, {
-        headers: { Accept: "application/vnd.github+json" },
+        headers,
         signal: AbortSignal.timeout(30000),
     });
     if (!res.ok) {
