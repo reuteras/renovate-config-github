@@ -18,7 +18,8 @@ repository can run a script from `scripts/` for that as a `postUpgradeTasks`
 command, so the new checksums end up in the same PR. The scripts are mounted
 read-only in the Renovate container as `/renovate-scripts`, and
 `RENOVATE_ALLOWED_COMMANDS` in `.github/workflows/renovate.yml` lists the exact
-commands that may run.
+commands that may run. For GitHub API calls they get the workflow's read-only
+token as `SCRIPTS_GITHUB_TOKEN`.
 
 - `arkime-checksums.js` updates `files/arkime.sha256` in
   [remnux-tools](https://github.com/reuteras/remnux-tools) from the digests

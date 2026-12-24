@@ -71,6 +71,13 @@ jobs:
           # access to every repository.
           RENOVATE_ALLOWED_COMMANDS: >-
             ["^node /renovate-scripts/arkime-checksums[.]js$"]
+          # The job's read-only token, for the scripts' GitHub API calls: without
+          # one they share the runner's IP rate limit. Goes through Renovate's
+          # secrets so that it is redacted in the log.
+          RENOVATE_SECRETS: >-
+            {"SCRIPTS_GITHUB_TOKEN": "${{ github.token }}"}
+          RENOVATE_CUSTOM_ENV_VARIABLES: >-
+            {"SCRIPTS_GITHUB_TOKEN": "{{ secrets.SCRIPTS_GITHUB_TOKEN }}"}
         with:
           # /tmp:/tmp is the action's default, which this setting replaces
           docker-volumes: /tmp:/tmp;${{ github.workspace }}/scripts:/renovate-scripts:ro
