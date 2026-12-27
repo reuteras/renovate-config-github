@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>renovate-config-github</title>
+  <rect width="512" height="512" fill="#2b2b36"/>
+  <path d="M384 190 A144 144 0 0 0 118 220" fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 322 A144 144 0 0 0 394 292" fill="none" stroke="#7fd1a0" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M424 108 V224 H308 Z" fill="#ffffff"/>
+  <path d="M88 404 V288 H204 Z" fill="#7fd1a0"/>
+</svg>

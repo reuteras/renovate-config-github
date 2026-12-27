@@ -1,5 +1,7 @@
 # renovate-config-github
 
+<img src="assets/logo.png" alt="renovate-config-github icon" width="96">
+
 Runs [Renovate](https://docs.renovatebot.com/) for my GitHub repositories, every
 day or when **Run workflow** is selected for the Renovate workflow under
 Actions.
